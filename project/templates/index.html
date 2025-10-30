@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Resume Analyzer & Job Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">ResumeMatch AI</div>
+        <ul class="navbar-nav">
+            <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
+            <li class="nav-item"><a href="{{ url_for('contact') }}" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>AI-Powered Resume Analyzer & Job Matcher</h1>
+
+        <form action="/analyze" method="post" enctype="multipart/form-data" id="analysis-form">
+            <div class="upload-section glassmorphism">
+                <div class="form-group">
+                    <label for="resume">
+                        <i class="material-icons">upload_file</i> Upload Resume (PDF/DOCX)
+                    </label>
+                    <input type="file" id="resume" name="resume" accept=".pdf,.docx" required>
+                    <span class="file-name" id="resume-file-name">No file chosen</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="job_description_file">
+                        <i class="material-icons">description</i> Upload Job Description (Text File)
+                    </label>
+                    <input type="file" id="job_description_file" name="job_description_file" accept=".txt">
+                    <span class="file-name" id="job-desc-file-name">No file chosen</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="job_description_text">
+                        <i class="material-icons">paste</i> Or Paste Job Description
+                    </label>
+                    <textarea id="job_description_text" name="job_description_text" rows="10" placeholder="Paste job description here..."></textarea>
+                </div>
+
+                <button type="submit" id="analyze-button">
+                    <i class="material-icons">analytics</i> Analyze
+                </button>
+            </div>
+        </form>
+
+        <div id="loading-spinner" class="spinner-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing your resume...</p>
+        </div>
+
+        <div id="results" class="results-section">
+            {% if overall_match_score is not none %}
+            <div class="score-cards">
+                <div class="result-card glassmorphism">
+                    <h2>Overall Job Match Score</h2>
+                    <div class="score-display">
+                        <span class="match-score">{{ overall_match_score }}%</span>
+                        <span class="score-indicator">{% if overall_match_score >= 70 %}✅{% elif overall_match_score >= 40 %}⚠️{% else %}❌{% endif %}</span>
+                    </div>
+                </div>
+
+                <div class="result-card glassmorphism">
+                    <h2>ATS-Friendly Score</h2>
+                    <div class="score-display">
+                        <span class="match-score">{{ ats_friendly_score }}%</span>
+                        <span class="score-indicator">{% if ats_friendly_score >= 70 %}✅{% elif ats_friendly_score >= 40 %}⚠️{% else %}❌{% endif %}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card glassmorphism">
+                <h2>Detailed Feedback Report</h2>
+                <div class="feedback-report">
+                    {% for item in feedback_report %}
+                        <p>{{ item }}</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="result-card glassmorphism">
+                <h2>Skills from Your Resume</h2>
+                <div class="skill-list">
+                    {% if resume_skills %}
+                    <ul>
+                        {% for skill in resume_skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p>No significant skills extracted from your resume based on our common skill list.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="result-card glassmorphism">
+                <h2>Skills from Job Description</h2>
+                <div class="skill-list">
+                    {% if job_skills %}
+                    <ul>
+                        {% for skill in job_skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p>No significant skills extracted from the job description based on our common skill list.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if skill_viz %}
+            <div class="result-card glassmorphism">
+                <h2>Skill Relevance Visualization</h2>
+                <img src="data:image/png;base64,{{ skill_viz }}" alt="Skill Relevance Visualization" style="max-width: 100%; height: auto;">
+            </div>
+            {% endif %}
+
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('resume').addEventListener('change', function() {
+            var fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            document.getElementById('resume-file-name').textContent = fileName;
+        });
+
+        document.getElementById('job_description_file').addEventListener('change', function() {
+            var fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            document.getElementById('job-desc-file-name').textContent = fileName;
+        });
+
+        document.getElementById('analysis-form').addEventListener('submit', function() {
+            document.getElementById('loading-spinner').style.display = 'flex';
+            document.getElementById('analyze-button').disabled = true;
+            document.getElementById('analyze-button').textContent = 'Analyzing...';
+        });
+    </script>
+</body>
+</html>

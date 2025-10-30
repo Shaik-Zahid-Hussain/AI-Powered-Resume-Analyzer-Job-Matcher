@@ -1,0 +1,13 @@
+Flask
+PyMuPDF
+spacy
+scikit-learn
+pandas
+numpy
+gunicorn
+python-dotenv
+python-docx
+matplotlib # For visualization
+seaborn # For visualization
+sentence-transformers # For semantic similarity
+tqdm # For progress bars/loading

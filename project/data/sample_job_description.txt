@@ -1,0 +1,30 @@
+Job Title: Senior Software Engineer
+
+Company: Tech Solutions Inc.
+
+Location: Remote
+
+About Us:
+Tech Solutions Inc. is a leading innovator in cloud-based software solutions. We are looking for a highly skilled and motivated Senior Software Engineer to join our dynamic team.
+
+Responsibilities:
+- Design, develop, and maintain robust, scalable, and high-performance applications.
+- Collaborate with cross-functional teams to define, design, and ship new features.
+- Ensure the best possible performance, quality, and responsiveness of applications.
+- Identify bottlenecks and bugs, and devise solutions to these problems.
+- Help maintain code quality, organization, and automatization.
+
+Required Skills:
+- 5+ years of experience in software development.
+- Strong proficiency in Python and Java.
+- Experience with Flask or Django frameworks.
+- Solid understanding of SQL databases (PostgreSQL, MySQL).
+- Experience with cloud platforms (AWS, Azure, Google Cloud).
+- Familiarity with Docker and Kubernetes.
+- Excellent problem-solving and communication skills.
+- Experience with Agile/Scrum methodologies.
+
+Preferred Skills:
+- Experience with front-end technologies (React, Angular).
+- Knowledge of machine learning or data science concepts.
+- Contributions to open-source projects.
