@@ -1,0 +1,20 @@
+Alex Morgan
+Python Developer
+
+Summary
+Python developer with 3 years of experience building Flask APIs, SQL-backed dashboards, and data analysis workflows. Comfortable with Git, REST APIs, pandas, NumPy, and scikit-learn.
+
+Skills
+Python, Flask, SQL, REST API, Git, pandas, NumPy, scikit-learn, data analysis, communication, agile
+
+Projects
+- Built a Flask resume screening dashboard that processed uploaded documents and generated match reports.
+- Automated weekly reporting with pandas and SQL, reducing manual work by 45%.
+- Created REST API endpoints for analytics workflows used by operations teams.
+
+Experience
+Software Developer, BrightData Labs
+2022 - 2025
+- Developed Python services and internal data tools.
+- Collaborated with product managers in agile sprints.
+- Improved reporting performance and data quality checks.

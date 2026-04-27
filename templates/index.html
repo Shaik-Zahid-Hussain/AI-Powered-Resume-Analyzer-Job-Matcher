@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Analyzer & Job Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">AI-Powered Resume Analyzer</p>
+        <h1>Match a resume to a job description</h1>
+        <p>Upload a resume, add the role description, and get a practical match report.</p>
+      </section>
+
+      <section class="workspace">
+        <form class="panel" method="post" enctype="multipart/form-data">
+          <a class="sample-link" href="{{ url_for('index', sample='1') }}">View sample CV and job match</a>
+
+          {% if sample_mode %}
+            <div class="sample-file">
+              <span>Sample CV loaded</span>
+              <strong>data/sample_resumes/sample_resume.txt</strong>
+            </div>
+          {% else %}
+            <label>
+              <span>Resume file</span>
+              <input type="file" name="resume" accept=".pdf,.docx,.txt" required>
+            </label>
+          {% endif %}
+
+          <label>
+            <span>Job description</span>
+            <textarea name="job_description" rows="10" placeholder="Paste the job description here">{{ job_description }}</textarea>
+          </label>
+
+          <label>
+            <span>Or upload job description file</span>
+            <input type="file" name="job_file" accept=".txt,.pdf,.docx">
+          </label>
+
+          <button type="submit">Analyze Match</button>
+        </form>
+
+        <aside class="panel results">
+          {% if error %}
+            <div class="alert">{{ error }}</div>
+          {% elif result %}
+            <div class="score">
+              <span>{{ result.score }}%</span>
+              <p>match score</p>
+            </div>
+
+            <h2>Matched skills</h2>
+            <div class="chips">
+              {% for skill in result.matched_skills %}
+                <span>{{ skill }}</span>
+              {% else %}
+                <p>No strong keyword matches found.</p>
+              {% endfor %}
+            </div>
+
+            <h2>Missing or weak skills</h2>
+            <div class="chips muted">
+              {% for skill in result.missing_skills %}
+                <span>{{ skill }}</span>
+              {% else %}
+                <p>No major missing keywords found.</p>
+              {% endfor %}
+            </div>
+
+            <h2>Suggestions</h2>
+            <ul>
+              {% for suggestion in result.suggestions %}
+                <li>{{ suggestion }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="empty">
+              <h2>Results will appear here</h2>
+              <p>Use a target job description for the most useful feedback.</p>
+            </div>
+          {% endif %}
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

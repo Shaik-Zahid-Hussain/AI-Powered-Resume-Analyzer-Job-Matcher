@@ -1,0 +1,10 @@
+Python Flask Developer
+
+We are hiring a Python developer to build and maintain Flask web applications, REST API services, and SQL-backed reporting tools. The ideal candidate has experience with pandas, NumPy, scikit-learn, Git, Docker, AWS, agile delivery, and clear communication with cross-functional teams.
+
+Responsibilities
+- Build Flask APIs and data-driven web features.
+- Work with SQL databases and reporting pipelines.
+- Use pandas, NumPy, and scikit-learn for data analysis workflows.
+- Deploy services with Docker and AWS.
+- Collaborate in agile sprints and communicate technical tradeoffs.
