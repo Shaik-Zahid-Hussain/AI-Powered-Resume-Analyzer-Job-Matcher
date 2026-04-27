@@ -114,6 +114,17 @@ Run the test suite with:
 python -m pytest tests -v
 ```
 
+## Deployment
+
+For Render, use these settings:
+
+```text
+Build Command: pip install -r requirements.txt
+Start Command: gunicorn app:app
+```
+
+The repository also includes `render.yaml` and `Procfile` with the same production start command.
+
 ## Example Files
 
 * Sample resume: `data/sample_resumes/sample_resume.txt`
